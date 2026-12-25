@@ -57,7 +57,7 @@ One sensor costs about **₹2,050** in parts, plus about ₹660 for the case and
 | **Case and assembly** | | **about 660 (mostly est.)** |
 | ASA filament, about 100 g | | 110 |
 | Clear two-part epoxy, 26 g ([Paint N Hardware](https://paintnhardware.com/epoxy-adhesives/950-araldite-klear-26g.html)) | 1 | 135 |
-| M2.5 × 10 mm screws: 4 countersunk and 7 pan head. M2.5 × 12 mm countersunk with nuts: 4 | | 120 |
+| M2.5 screws: 4 countersunk × 10 mm (holder), 4 pan head × 10 mm (hood), 3 pan head × 14 mm (tray), 4 countersunk × 12 mm with nuts (sunshade) | | 120 |
 | Neutral-cure silicone, clear varnish, foam tape, cable ties, thin wire | | 300 |
 
 **Buy the probe with care.** Look for the **TLC555** timer chip on it. Boards with an NE555 may not work from 3.3 V.
@@ -126,11 +126,12 @@ Test everything on the table first, then close it up.
 2. Solder three wires to the probe, about 120 mm long, or use its plug if it fits in the holder.
 3. Slide the probe down through the slit in the holder, with its parts facing the wider side of the pocket. Its top should be 7 mm below the plate, which leaves 64 mm outside.
 4. Tape the slit from below. Check once more that the probe works. Then fill the pocket with epoxy, in two or three thin pours, because a large amount at once gets hot. Keep epoxy out of the stake openings, and let it cure for a day.
-5. Drop both stakes in from above. Put a ring of silicone on the plate, lead the wires through the base, and bolt the holder on with four countersunk screws from below.
-6. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
-7. Strap the boards to the tray and finish the wiring. Stick the antenna flat inside the hood's long wall.
-8. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
-9. Plug in the battery and close the hood with four screws.
+5. Drop both stakes in from above. Put a ring of silicone on the plate, lead the wires through the base, and bolt the holder on with four 10 mm countersunk screws from below.
+6. Finish all the soldering now, before the battery goes into the case: the boards, the diodes, the heat switch, the panel's wires and the battery plug's socket. Lead the panel's wires down through the sunshade, the wire sleeve and the hood before you solder them. If you have to change the cell's own plug, cut and join one wire at a time, so that its two wires can never touch.
+7. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
+8. Strap the boards to the tray. Stick the antenna flat inside the hood's long wall.
+9. Screw the sunshade to the hood with the 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws.
+10. Plug in the battery and close the hood with four 10 mm screws.
 
 **Putting it in the soil:** water the soil first, and open three slots with a knife. Hold the sensor by its body, not by the solar panel, and press it in until the holder touches the soil. Press the soil against the probe, because an air gap reads as dry. The housing sheds rain but must stay above standing water.
 
