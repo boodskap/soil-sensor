@@ -58,7 +58,7 @@ One sensor costs about **₹2,050** in parts, plus about ₹660 for the case and
 | ASA filament, about 100 g | | 110 |
 | Clear two-part epoxy, 26 g ([Paint N Hardware](https://paintnhardware.com/epoxy-adhesives/950-araldite-klear-26g.html)) | 1 | 135 |
 | M2.5 screws: 4 countersunk × 10 mm (holder), 4 pan head × 10 mm (hood), 3 pan head × 14 mm (tray), 4 countersunk × 12 mm with nuts (sunshade) | | 120 |
-| Neutral-cure silicone, clear varnish, foam tape, cable ties, thin wire | | 300 |
+| Neutral-cure silicone, clear varnish, foam tape, soft foam, insulating (Kapton) tape, cable ties, thin wire | | 300 |
 
 **Buy the probe with care.** Look for the **TLC555** timer chip on it. Boards with an NE555 may not work from 3.3 V.
 
@@ -153,7 +153,8 @@ The plugs do not fit through the holes in the case. Lead the bare wires through 
 4. **Cut every pin and wire below the board to 2 mm or less.** Two pins end up close to the steel screws of the tray.
 5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
-7. Screw the tray down, and **stick insulating (Kapton) tape over the heads of its three screws**. Lay the board on 2.5 mm foam tape that does not conduct, and put a cable tie round it at the mark `TIE`. Put no screws through the board, because the battery is right below.
+7. Screw the tray down, and **stick insulating (Kapton) tape over the heads of its three screws**. Lay the board on 2.5 mm foam tape that does not conduct. Put no screws through the board and no cable tie round it, because the battery is right below.
+8. Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, on the half nearer the middle of the case. It must stay clear of the sunshade's nuts. The closed hood then holds the board down. The pad should be 1 to 1.5 mm thicker than the gap to the hood's roof, which is about 4 mm in the 3D model, so measure yours. The hood must close with only a light touch.
 
 Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates. To make this a product, the next step is one board with its own certified radio module.
 
@@ -182,7 +183,7 @@ Test everything on the table first, then close it up.
 5. Drop both stakes in from above. Put a ring of silicone on the plate, lead the wires through the base, and bolt the holder on with four 10 mm countersunk screws from below.
 6. Finish all the soldering now, before the battery goes into the case: the boards with [D0 cut and checked](#wiring), the diodes, the heat switch, the panel's wires and the battery plug's socket. Lead the panel's wires down through the sunshade, the wire sleeve and the hood before you solder them. If you have to change the cell's own plug, cut and join one wire at a time, so that its two wires can never touch.
 7. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
-8. Strap the boards to the tray, or fix the [circuit board](#circuit-board) there, with tape over the screw heads. Stick the antenna flat inside the hood's long wall.
+8. Hold the two radio boards on the tray with a cable tie through the pair of slots beside them. Do not use the other pair, because the battery is below it: hold loose parts there with foam tape. The [circuit board](#circuit-board) has its own steps and needs no cable tie. Stick the antenna flat inside the hood's long wall.
 9. Screw the sunshade to the hood with the 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws.
 10. **Check the battery's plus and minus with a meter before you plug it in.** JST plugs are sold with either wire order, so do not trust the wire colors. The cell's plus must meet the wire to BAT+.
 11. Plug in the battery and close the hood with four 10 mm screws.

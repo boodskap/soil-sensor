@@ -1,9 +1,8 @@
 """Soil sensor board for the shared solar case. x and y are the case's own (middle of the base = 0, 0)."""
 from boardkit import Board, run
-# The left part is 29.5 mm wide, so that the tray's cable tie at x = -13 can go round it. Keep that strip free of parts
+# The notch at the top left keeps the tray's opening for the wires free. Foam tape below and a foam pad on the LoRa board hold it
 b = Board("soil_sensor", "Soil sensor board",
           outline=[(-31.5, -19.2, 3), (34, -19.2, 4.5), (34, 20, 4.5), (-9.8, 20), (-9.8, 10.3), (-31.5, 10.3, 3)],
-          texts=[("TIE", -13.0, -4.0, {"size": 0.8, "rot": 90})],
           notes=["Pins as in soil_sensor.ino: D0 probe signal (analog), D6 probe power (LOW = on)."])
 # The radio boards' pins keep clear of the tray's two steel screw heads at (31, 15.5) and (31, -15.5): don't move them outward
 b.core(xiao=(20.3, 9.6), wio=(20.3, -9.0), rot=-90, d0="PROBE", d6="PROBE_ON", d7=None)
