@@ -1,0 +1,37 @@
+partdown 3
+assembly "Soil moisture sensor" {
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use holder = part("probe_holder.part")
+  use probe = part("probe.part")
+  use stake_a = part("stake.part")
+  use stake_b = part("stake.part")
+
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+
+  frame battery_at = place(origin: [0, 0, 9.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1])
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+  joint radio_in = fixed(radio_at, radio.foot)
+
+  // Everything below the housing is this product's own
+  joint holder_on = fixed(base.home, holder.home, same_way: true)
+  joint probe_in = fixed(holder.board, probe.head, same_way: true)
+  joint stake_a_in = fixed(holder.stake_left, stake_a.home, same_way: true)
+  joint stake_b_in = fixed(holder.stake_right, stake_b.home, same_way: true)
+}
