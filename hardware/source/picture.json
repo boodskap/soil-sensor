@@ -1,0 +1,202 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "spacers": "white",
+  "wire_sleeve": "white",
+  "holder": "#b9684a",
+  "stake_*": "#b9684a",
+  "probe": "pcb_black",
+  "tray": "teal",
+  "battery": "lipo",
+  "heat_switch": "cream",
+  "radio": "xiao_radio",
+  "panel": "solar_panel"
+ },
+ "cutaway": {
+  "cut": [
+   "hood",
+   "tray",
+   "base",
+   "shade",
+   "wire_sleeve",
+   "holder",
+   "pot",
+   "pot_floor",
+   "soil"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.1,
+   -1,
+   0.28
+  ],
+  "scene": [
+   {
+    "name": "pot",
+    "cylinder": [
+     88,
+     118
+    ],
+    "at": [
+     0,
+     0,
+     -93
+    ],
+    "look": "grey",
+    "holes": [
+     {
+      "at": [
+       0,
+       0,
+       -93
+      ],
+      "radius": 80
+     }
+    ]
+   },
+   {
+    "name": "pot_floor",
+    "cylinder": [
+     88,
+     7
+    ],
+    "at": [
+     0,
+     0,
+     -155.5
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "soil",
+    "cylinder": [
+     79.8,
+     111
+    ],
+    "at": [
+     0,
+     0,
+     -96.5
+    ],
+    "look": "soil"
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "hood": [
+    "Printed hood",
+    "sheds rain"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "says when to water"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray"
+   ],
+   "holder": [
+    "Probe holder",
+    "filled with epoxy"
+   ],
+   "probe": [
+    "Soil probe",
+    "senses through its coating"
+   ],
+   "stake_b": [
+    "Stakes",
+    "carry the load"
+   ],
+   "soil": [
+    "Soil",
+    "pressed against the probe"
+   ],
+   "pot": [
+    "Pot",
+    "or a garden bed"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   "radio",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   [
+    "stake_a",
+    "probe",
+    "stake_b"
+   ],
+   "holder"
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "probe": [
+    "Soil probe",
+    "capacitive V2.0, TLC555"
+   ],
+   "holder": [
+    "Probe holder",
+    "printed"
+   ],
+   "stake_a": [
+    "Two stakes",
+    "printed"
+   ]
+  }
+ }
+}

@@ -32,11 +32,11 @@ flowchart LR
 
 ## How it fits together
 
-![Cutaway of the sensor in the soil](docs/images/cutaway.png)
+![Cutaway of the soil sensor in a pot](docs/images/cutaway.png)
 
-![Exploded view with every part named](docs/images/exploded.png)
+![Exploded view of the soil sensor with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. The bought boards are simplified.
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
 
 ## Parts and cost
 
