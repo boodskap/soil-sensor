@@ -13,7 +13,7 @@ A small solar soil moisture sensor that you can print and build yourself. It sta
 - **Is made to resist corrosion.** The probe is capacitive: it senses the soil through its coating, and no bare metal has to touch the soil. Its electronics are cast in epoxy.
 - **Runs on sunlight.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
 - **Is small.** The body is 74 × 46 mm and stands about 91 mm above the soil.
-- **Works with the home receiver or LoRaWAN.** You can switch it later without opening it.
+- **Works with the home receiver or LoRaWAN.** You can switch it later without opening it. Either way, the readings can go on to [Boodskap](https://boodskap.io), an IoT platform.
 - **Takes settings by radio.** Calibrate it and set its limit from the receiver's web page or from the gateway.
 
 ```mermaid
