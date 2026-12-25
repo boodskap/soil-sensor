@@ -4,17 +4,24 @@
 #include "sensor_node.h"
 #include "soil_math.h"
 
-constexpr uint8_t PIN_PROBE = D0;        // the only analog pin that the radio board leaves free
+// The only analog pin that the radio does not use. The radio board still has a resistor to 3.3 V and
+// a button on it, so the XIAO's D0 pin must be cut before the boards are joined. See the README.
+constexpr uint8_t PIN_PROBE = D0;
 constexpr uint8_t PIN_PROBE_POWER = D6;  // PNP transistor: LOW switches the probe on
 
 uint16_t measureProbe() {
   uint16_t readings[15];
+  // 0 to 3.6 V, because a dry probe and the supply can both be above 3.0 V
+  analogReference(AR_INTERNAL);
+  const uint32_t rawOff = analogRead(PIN_PROBE);
+  if (soil::pulledUp(rawOff, analogReadVDD())) {  // D0 was not cut: no reading beats a wrong one
+    analogReference(AR_INTERNAL_3_0);
+    return soil::kNoReading;
+  }
   // The pin has been held at 0 V, so the probe's output starts from there and settles quickly.
   pinMode(PIN_PROBE, INPUT);
   digitalWrite(PIN_PROBE_POWER, LOW);
   delay(500);
-  // 0 to 3.6 V, because a dry probe and the supply can both be above 3.0 V
-  analogReference(AR_INTERNAL);
   for (uint16_t& r : readings) {
     const uint32_t raw = analogRead(PIN_PROBE);
     r = soil::probeMv(raw, analogReadVDD());

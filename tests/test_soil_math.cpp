@@ -24,6 +24,15 @@ int main() {
   CHECK(soil::probeMv(3755, 3755) == soil::kNoReading);  // shorted to the supply
   CHECK(soil::probeMv(2048, 0) == soil::kNoReading);
 
+  // With the probe off: D0 cut, then not cut, with the weakest and the strongest resistor inside
+  // the chip, and with a sagged supply.
+  CHECK(!soil::pulledUp(0, 3755));
+  CHECK(!soil::pulledUp(100, 3755));
+  CHECK(soil::pulledUp(3755 * 11 / 21, 3755));
+  CHECK(soil::pulledUp(3755 * 16 / 26, 3755));
+  CHECK(soil::pulledUp(3380 * 11 / 21, 3380));
+  CHECK(soil::pulledUp(3755, 3755));
+
   CHECK(near(soil::moisturePercent(1900, 2500, 1300), 50.0f, 0.01f));
   CHECK(soil::moisturePercent(2900, 2500, 1300) == 0.0f);
   CHECK(soil::moisturePercent(1000, 2500, 1300) == 100.0f);

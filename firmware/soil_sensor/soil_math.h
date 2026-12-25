@@ -38,6 +38,13 @@ inline uint16_t probeMv(uint32_t rawProbe, uint32_t rawSupply) {
   return mv < kLowestMv || mv > kHighestMv ? kNoReading : static_cast<uint16_t>(mv);
 }
 
+// The same two readings, taken while the probe is off and the chip's own resistor (11 to 16 kOhm)
+// holds the pin at 0 V. If the XIAO's D0 pin was not cut, the radio board's 10 kOhm to 3.3 V lifts
+// it to about 1.7 to 2 V, and every reading would look drier than the soil is.
+inline bool pulledUp(uint32_t rawProbe, uint32_t rawSupply) {
+  return rawProbe * 3300 >= rawSupply * kLowestMv;
+}
+
 // Moisture from 0 to 100% between the dry and the wet calibration, or a negative number if it
 // cannot be worked out. The wetter the soil, the lower the voltage.
 inline float moisturePercent(uint16_t mv, int32_t dryMv, int32_t wetMv) {

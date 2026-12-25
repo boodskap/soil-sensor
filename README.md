@@ -82,6 +82,17 @@ Use ASA, because the sensor stands in the sun. Use a 0.4 mm nozzle and 0.2 mm la
 
 ## Wiring
 
+> [!WARNING]
+> **Cut the XIAO's D0 pin before you join the two boards.** The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. The probe's signal is too weak for them, so with the pin left on, the soil would look drier than it is.
+
+Do these in order:
+
+1. Solder the battery lead to the BAT pads under the XIAO. The radio board covers them later.
+2. Find D0: it is the first pin on the left with the USB socket at the top. Cut that one pin flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered on yet, pull that pin out of it instead.
+3. Solder the probe's signal wire to D0 on the XIAO itself. Leave its other end free for now.
+4. Join the boards. With no battery and no USB, measure between D0 and 3V3 with a meter. If it shows about 10 kΩ, the pin still touches the radio board: take the boards apart and cut it shorter.
+5. Now wire the rest.
+
 The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ![Wiring diagram with every part named](docs/images/wiring.png)
@@ -99,10 +110,10 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Transistor emitter | XIAO 3V3 |
 | Transistor collector | Probe VCC |
 | Transistor base | D6 through 1 kΩ, and 3V3 through 100 kΩ |
-| Probe AOUT | D0 |
+| Probe AOUT | D0 on the XIAO, **with its pin cut** |
 | Probe GND | GND |
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Transistor pin orders differ between makers, so check the datasheet for yours.
+The radio board uses D1 to D5 and D8 to D10, so leave those free. Transistor pin orders differ between makers, so check the datasheet for yours.
 
 ## Loading the firmware
 
@@ -127,7 +138,7 @@ Test everything on the table first, then close it up.
 3. Slide the probe down through the slit in the holder, with its parts facing the wider side of the pocket. Its top should be 7 mm below the plate, which leaves 64 mm outside.
 4. Tape the slit from below. Check once more that the probe works. Then fill the pocket with epoxy, in two or three thin pours, because a large amount at once gets hot. Keep epoxy out of the stake openings, and let it cure for a day.
 5. Drop both stakes in from above. Put a ring of silicone on the plate, lead the wires through the base, and bolt the holder on with four 10 mm countersunk screws from below.
-6. Finish all the soldering now, before the battery goes into the case: the boards, the diodes, the heat switch, the panel's wires and the battery plug's socket. Lead the panel's wires down through the sunshade, the wire sleeve and the hood before you solder them. If you have to change the cell's own plug, cut and join one wire at a time, so that its two wires can never touch.
+6. Finish all the soldering now, before the battery goes into the case: the boards with [D0 cut and checked](#wiring), the diodes, the heat switch, the panel's wires and the battery plug's socket. Lead the panel's wires down through the sunshade, the wire sleeve and the hood before you solder them. If you have to change the cell's own plug, cut and join one wire at a time, so that its two wires can never touch.
 7. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
 8. Strap the boards to the tray. Stick the antenna flat inside the hood's long wall.
 9. Screw the sunshade to the hood with the 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws.
@@ -157,7 +168,12 @@ It measures every 30 minutes, and reports:
 
 The receiver can pass these on to Boodskap, where each becomes a Signal. Its README says how.
 
-If moisture stays missing, the probe has no power, a wire is broken, or the dry and wet voltages are swapped or less than 100 mV apart.
+If moisture stays missing, look at `voltage_mv`:
+
+- **It is missing too:** the D0 pin was not cut, the probe has no power, or a wire is broken. Before each reading the sensor checks D0 with the probe off, and sends no moisture if something pulls it up.
+- **It is there:** the dry and wet voltages are swapped or less than 100 mV apart.
+
+If you cut D0 on a sensor that was already calibrated, calibrate it again.
 
 ### Settings over USB
 
@@ -195,7 +211,7 @@ To change settings from the gateway, send a downlink on port 1. The sensor takes
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging. With the hood off for USB, keep it dry.
 - **Shade.** Under dense leaves or indoors, the panel gives little. Then plan to charge by USB.
 - **Pointed stakes.** Keep the loose unit away from small children.
-- **Range and battery life** have not been measured. The estimate is under 3 mAh a day with the home receiver, or several months without sun. LoRaWAN over a long distance uses more.
+- **Range and battery life** have not been measured. The estimate is under 3 mAh a day with the home receiver, or several months without sun. That assumes the D0 pin is cut: left on, it would add about 3 to 4 mAh a day. LoRaWAN over a long distance uses more.
 - **Strength.** In a computer estimate, the stakes held a 20 N sideways knock on the housing with a factor of about 4 in firm soil. The sensor would tip in loose soil well before that.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
