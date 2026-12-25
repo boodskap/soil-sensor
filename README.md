@@ -154,7 +154,7 @@ The plugs do not fit through the holes in the case. Lead the bare wires through 
 5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
 7. Screw the tray down, and **stick insulating (Kapton) tape over the heads of its three screws**. Lay the board on 2.5 mm foam tape that does not conduct. Put no screws through the board and no cable tie round it, because the battery is right below.
-8. Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, on the half nearer the middle of the case. It must stay clear of the sunshade's nuts. The closed hood then holds the board down. The pad should be 1 to 1.5 mm thicker than the gap to the hood's roof, which is about 4 mm in the 3D model, so measure yours. The hood must close with only a light touch.
+8. Stick a pad of soft foam, about 10 × 12 mm and 7 mm thick, on the flat top of the LoRa board, between its two rows of pin tips and at the end away from its button. The closed hood then holds the board down. The gap there is 5.7 mm in the 3D model: measure yours, and take foam that is 1 to 1.5 mm thicker. The hood must close with only a light touch.
 
 Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates. To make this a product, the next step is one board with its own certified radio module.
 
