@@ -12,7 +12,7 @@ A small solar soil moisture sensor that you can print and build yourself. It sta
 - **Says when to water.** Each sensor has its own limit. Below it, the receiver shows a warning, which ends once the soil is clearly wet again.
 - **Is made to resist corrosion.** The probe is capacitive: it senses the soil through its coating, and no bare metal has to touch the soil. Its electronics are cast in epoxy.
 - **Runs on sunlight.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
-- **Is small.** The body is 74 × 46 mm and stands about 91 mm above the soil.
+- **Is small.** The body is 74 × 46 mm and stands about 94 mm above the soil.
 - **Works with the home receiver or LoRaWAN.** You can switch it later without opening it. Either way, the readings can go on to [Boodskap](https://boodskap.io), an IoT platform.
 - **Takes settings by radio.** Calibrate it and set its limit from the receiver's web page or from the gateway.
 
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Calibration](#calibration) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Calibration](#calibration) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
 
 ## How it fits together
 
@@ -78,7 +78,9 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `spacer_print_4` | 4 | solid |
 | `wire_sleeve` | 1 | solid |
 
-Use ASA, because the sensor stands in the sun. Use a 0.4 mm nozzle and 0.2 mm layers. Print the stakes lying flat, as they are in the file, or they will snap between the layers. For changes, there are [a STEP file](hardware/soil_sensor.step) and the [parametric source](hardware/source). The `depth` of the stakes can be 70 to 140 mm.
+Use ASA, because the sensor stands in the sun. Use a 0.4 mm nozzle and 0.2 mm layers. Print the stakes lying flat, as they are in the file, or they will snap between the layers. **Printed the hood before 23:45 India time on 25 December 2026?** It is 3 mm lower. It still fits a hand-wired unit if it closes without pressing on the boards, but not the circuit board.
+
+For changes, there are [a STEP file](hardware/soil_sensor.step) and the [parametric source](hardware/source). The `depth` of the stakes can be 70 to 140 mm.
 
 ## Wiring
 
@@ -93,7 +95,7 @@ Do these in order:
 4. Join the boards. With no battery and no USB, measure between D0 and 3V3 with a meter. If it shows about 10 kΩ, the pin still touches the radio board: take the boards apart and cut it shorter.
 5. Now wire the rest.
 
-The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
+The [circuit board](#circuit-board) below can replace this wiring. The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ![Wiring diagram with every part named](docs/images/wiring.png)
 
@@ -114,6 +116,46 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Probe GND | GND |
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. Transistor pin orders differ between makers, so check the datasheet for yours.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/soil_sensor_schematic.pdf), [the files for the board maker](hardware/pcb/fabrication/soil_sensor_gerbers.zip), [the parts list](hardware/pcb/fabrication/soil_sensor_parts_list.csv) and the placement file. Order 2 layers, 1.6 mm, with a lead-free finish. Fill in the shop's part numbers yourself, and check each part's direction in the maker's preview. The board and its plugs are not in the cost above.
+
+**What differs from the wiring above**
+
+- The board has a transistor (Q1) that protects the XIAO from a reversed battery. Check the plug with a meter all the same.
+- D0 does not reach the radio board, so there is no pin to cut. Never plug the two radio boards onto each other here.
+- There are two small capacitors at the radio board's supply.
+
+| Socket | Type | What goes in |
+|---|---|---|
+| `BATTERY` | JST PH, 2 pins | The cell. The plug pair in the parts list above is another type |
+| `SOLAR` | JST XH, 2 pins | Solar panel, + and − |
+| `HEAT SW` | JST XH, 3 pins | Heat switch, on the outer two pins |
+| `PROBE` | JST XH, 4 pins | V+ to the probe's VCC, AO to AOUT, G to GND. The fourth pin stays empty |
+
+The plugs do not fit through the holes in the case. Lead the bare wires through first, then push their crimped contacts into the plug.
+
+**Building it**
+
+1. Solder the small parts, or have the board maker do it, then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, then solder the 14 pins and the two wires.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut every pin and wire below the board to 2 mm or less.** Two pins end up close to the steel screws of the tray.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
+7. Screw the tray down, and **stick insulating (Kapton) tape over the heads of its three screws**. Lay the board on 2.5 mm foam tape that does not conduct, and put a cable tie round it at the mark `TIE`. Put no screws through the board, because the battery is right below.
+
+Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates. To make this a product, the next step is one board with its own certified radio module.
 
 ## Loading the firmware
 
@@ -140,7 +182,7 @@ Test everything on the table first, then close it up.
 5. Drop both stakes in from above. Put a ring of silicone on the plate, lead the wires through the base, and bolt the holder on with four 10 mm countersunk screws from below.
 6. Finish all the soldering now, before the battery goes into the case: the boards with [D0 cut and checked](#wiring), the diodes, the heat switch, the panel's wires and the battery plug's socket. Lead the panel's wires down through the sunshade, the wire sleeve and the hood before you solder them. If you have to change the cell's own plug, cut and join one wire at a time, so that its two wires can never touch.
 7. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
-8. Strap the boards to the tray. Stick the antenna flat inside the hood's long wall.
+8. Strap the boards to the tray, or fix the [circuit board](#circuit-board) there, with tape over the screw heads. Stick the antenna flat inside the hood's long wall.
 9. Screw the sunshade to the hood with the 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws.
 10. **Check the battery's plus and minus with a meter before you plug it in.** JST plugs are sold with either wire order, so do not trust the wire colors. The cell's plus must meet the wire to BAT+.
 11. Plug in the battery and close the hood with four 10 mm screws.
@@ -212,7 +254,7 @@ To change settings from the gateway, send a downlink on port 1. The sensor takes
 - **Shade.** Under dense leaves or indoors, the panel gives little. Then plan to charge by USB.
 - **Pointed stakes.** Keep the loose unit away from small children.
 - **Range and battery life** have not been measured. The estimate is under 3 mAh a day with the home receiver, or several months without sun. That assumes the D0 pin is cut: left on, it would add about 3 to 4 mAh a day. LoRaWAN over a long distance uses more.
-- **Strength.** In a computer estimate, the stakes held a 20 N sideways knock on the housing with a factor of about 4 in firm soil. The sensor would tip in loose soil well before that.
+- **Strength.** In a computer estimate, the stakes held a 20 N sideways knock on the housing near its top with a factor of about 3.6 in firm soil. The sensor would tip in loose soil well before that.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
 
@@ -223,9 +265,10 @@ To change settings from the gateway, send a downlink on port 1. The sensor takes
 | [`firmware/soil_sensor`](firmware/soil_sensor) | The program. `soil_sensor.ino` and `soil_math.h` are about soil. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, parts list |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
 ## License
 
-[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too. The board's STEP file contains 3D models of standard parts from KiCad's library, which is CC BY-SA 4.0 with an exception for use in designs.
