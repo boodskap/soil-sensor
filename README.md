@@ -131,7 +131,8 @@ Test everything on the table first, then close it up.
 7. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
 8. Strap the boards to the tray. Stick the antenna flat inside the hood's long wall.
 9. Screw the sunshade to the hood with the 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws.
-10. Plug in the battery and close the hood with four 10 mm screws.
+10. **Check the battery's plus and minus with a meter before you plug it in.** JST plugs are sold with either wire order, so do not trust the wire colors. The cell's plus must meet the wire to BAT+.
+11. Plug in the battery and close the hood with four 10 mm screws.
 
 **Putting it in the soil:** water the soil first, and open three slots with a knife. Hold the sensor by its body, not by the solar panel, and press it in until the holder touches the soil. Press the soil against the probe, because an air gap reads as dry. The housing sheds rain but must stay above standing water.
 
